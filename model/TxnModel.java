@@ -12,7 +12,7 @@ public class TxnModel{
         double total = 0.0;
         for(int txn_id : txnMap.getTxn_id_array()){
             Transaction txn = txnMap.getTxn(txn_id);
-            if(txn.getCat().equals(txnType)){
+            if(txn.getType().equals(txnType)){
                 total += txn.getAmount();
             }
         }

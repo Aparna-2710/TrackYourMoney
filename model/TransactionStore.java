@@ -16,7 +16,7 @@ public class TransactionStore {
     }
 
     public void addTxn(Transaction txn) {
-        // TODO: implement
+        txnMap.put(txn.getId(), txn);
     }
 
     public void removeTxn(int txn_id){

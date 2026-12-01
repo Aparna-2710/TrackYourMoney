@@ -5,55 +5,55 @@ public class UserDetails {
     private String dob;
     private long phone;
     private String password;
+    public TransactionStore txnStore;   //Added later
 
-    public UserDetails(String userName,String dob,long phone,String password){
+    public UserDetails(String userName,String dob,long phone,String password, TransactionStore txnStore){
         this.userName = userName;
         this.dob = dob;
         this.phone = phone;
         this.password = password;
+        this.txnStore = (txnStore==null)? new TransactionStore():txnStore;
     }
 
     public String getName() { return userName;}
     public String getDob() {return dob;}
     public long getPhone() {return phone;}
     public String getPassword() {return password;}
+    public TransactionStore getTxnStore() {return txnStore;}
 
-    public void setName(String name) {
-        while(true){
-            if (name==null || name.isBlank()){
-                System.out.println("No name typed");
-            }
-            else{
-                userName=name;
-                System.out.println("User Name : "+userName);
-                break;
-            }
-        }   
+    public void setName(String name) throws Exception {
+        if (name==null || name.isBlank()){
+            throw new Exception("No name typed");
+        }
+        else{
+            userName=name;
+            System.out.println("User Name : "+userName);
+        }
+          
     }
 
-    public void setDob(String dob) {
-        while(true){
-            if (dob==null || dob.isBlank()){
-                System.out.println("No DOB entered");
-            }
-            else{
-                this.dob=dob;
-                System.out.println("DOB : "+ this.dob);
-                break;
-            }
-        }     
+    public void setDob(String dob) throws Exception {
+        if (dob==null || dob.isBlank()){
+            throw new Exception("No DOB entered");
+        }
+        else{
+            this.dob=dob;
+            System.out.println("DOB : "+ this.dob);
+        }         
     }
 
-    public void setPhone(long phone) { this.phone = phone;}
-    public void setPassword(String password) {
-        while(true){
-            if(password.length()<=7 || password.length()>=15){
-                System.out.println("password too short or too long");
-            }else{
-                this.password = password;
-                break;
-            }
-        }       
+    public void setPhone(long phone) throws Exception {
+        if (phone <= 0) {
+            throw new Exception("Invalid phone number");
+        }
+        this.phone = phone;
     }
-    
+
+    public void setPassword(String password) throws Exception {
+        if (password == null || password.length() < 8 || password.length() > 14) {
+            throw new Exception("Password must be between 8 and 14 characters long");
+        }
+        this.password = password;
+    }
 }
+                

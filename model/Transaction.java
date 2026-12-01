@@ -17,6 +17,7 @@ public class Transaction {
 
     public Transaction(int id, String type, double amt, int month, int year) {
         txn_id=id;
+        
         txn_type=type;
         amount = amt;
         this.month = month;

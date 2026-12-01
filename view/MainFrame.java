@@ -5,16 +5,15 @@ import java.awt.*;
 
 public class MainFrame extends JFrame {
 
-  private JPanel leftPanel;
-  private JPanel topPanel;
+  public JPanel leftPanel;
+  public JPanel topPanel;
   private JLabel appName;
   private JLabel userName;
-  private JButton button1;
-  private JButton button2;
-  private JButton button3;
-  private JButton button4;
-  private JButton button5;
-  private JButton button6;
+  public JButton dashboardButton;
+  public JButton historyButton;
+  public JButton addTransactionButton;
+  public JButton modifyButton;
+  public JButton logoutButton;
   
 
   public MainFrame(String title, String nameUser) {
@@ -34,53 +33,51 @@ public class MainFrame extends JFrame {
     topPanel.setLayout(null);
     topPanel.setBackground(new Color(225, 29, 72));
     
-    button1 = new JButton();
-    button1.setText("Dashboard");
-    button1.setBackground(new Color(22, 163, 74));
-    button1.setForeground(new Color(255, 255, 255));
-    button1.setFont(new Font("Arial", Font.PLAIN, 20));
-    button1.setBounds(0, 0, 200, 45);
-    leftPanel.add(button1);
+    dashboardButton = new JButton();
+    dashboardButton.setText("Dashboard");
+    dashboardButton.setBackground(new Color(22, 163, 74));
+    dashboardButton.setForeground(new Color(255, 255, 255));
+    dashboardButton.setFont(new Font("Arial", Font.PLAIN, 20));
+    dashboardButton.setFocusPainted(false);
+    dashboardButton.setBounds(0, 0, 200, 45);
+    leftPanel.add(dashboardButton);
 
-    button2 = new JButton();
-    button2.setText("History");
-    button2.setBackground(new Color(22, 163, 74));
-    button2.setForeground(new Color(255, 255, 255));
-    button2.setFont(new Font("Arial", Font.PLAIN, 20));
-    button2.setBounds(0, 45, 200, 45);
-    leftPanel.add(button2);
+    historyButton = new JButton();
+    historyButton.setText("History");
+    historyButton.setBackground(new Color(22, 163, 74));
+    historyButton.setForeground(new Color(255, 255, 255));
+    historyButton.setFont(new Font("Arial", Font.PLAIN, 20));
+    historyButton.setFocusPainted(false);
+    historyButton.setBounds(0, 45, 200, 45);
+    leftPanel.add(historyButton);
 
-    button3 = new JButton();
-    button3.setText("Add Transaction");
-    button3.setBackground(new Color(22, 163, 74));
-    button3.setForeground(new Color(255, 255, 255));
-    button3.setFont(new Font("Arial", Font.PLAIN, 20));
-    button3.setBounds(0, 90, 200, 45);
-    leftPanel.add(button3);
+    addTransactionButton = new JButton();
+    addTransactionButton.setText("Add Transaction");
+    addTransactionButton.setBackground(new Color(22, 163, 74));
+    addTransactionButton.setForeground(new Color(255, 255, 255));
+    addTransactionButton.setFont(new Font("Arial", Font.PLAIN, 20));
+    addTransactionButton.setFocusPainted(false);  
+    addTransactionButton.setBounds(0, 90, 200, 45);
+    leftPanel.add(addTransactionButton);
 
-    button4 = new JButton();
-    button4.setText("Modify");
-    button4.setBackground(new Color(22, 163, 74));
-    button4.setForeground(new Color(255, 255, 255));
-    button4.setFont(new Font("Arial", Font.PLAIN, 20));
-    button4.setBounds(0, 135, 200, 45);
-    leftPanel.add(button4);
+    modifyButton = new JButton();
+    modifyButton.setText("Modify");
+    modifyButton.setBackground(new Color(22, 163, 74));
+    modifyButton.setForeground(new Color(255, 255, 255));
+    modifyButton.setFont(new Font("Arial", Font.PLAIN, 20));
+    modifyButton.setFocusPainted(false);
+    modifyButton.setBounds(0, 135, 200, 45);
+    leftPanel.add(modifyButton);
 
-    button5 = new JButton();
-    button5.setText("Borrow / Lent");
-    button5.setBackground(new Color(22, 163, 74));
-    button5.setForeground(new Color(255, 255, 255));
-    button5.setFont(new Font("Arial", Font.PLAIN, 20));
-    button5.setBounds(0, 180, 200, 45);
-    leftPanel.add(button5);
-
-    button6 = new JButton();
-    button6.setText("Logout");
-    button6.setBackground(new Color(22, 163, 74));
-    button6.setForeground(new Color(255, 255, 255));
-    button6.setFont(new Font("Arial", Font.PLAIN, 20));
-    button6.setBounds(0, 225, 200, 45);
-    leftPanel.add(button6);
+    logoutButton = new JButton();
+    logoutButton.setText("Logout");
+    logoutButton.setBackground(new Color(22, 163, 74));
+    logoutButton.setForeground(new Color(255, 255, 255));
+    logoutButton.setFont(new Font("Arial", Font.PLAIN, 20));
+    logoutButton.setFocusPainted(false);
+    logoutButton.setBounds(0, 180, 200, 45);
+    leftPanel.add(logoutButton);
+ 
 
     appName = new JLabel();
     appName.setBounds(11, 16, 200, 28);
@@ -108,10 +105,12 @@ public class MainFrame extends JFrame {
     
     
   }
-  public static void main(String[] args) {
+  /*public static void main(String[] args) {
     SwingUtilities.invokeLater(() -> {
       MainFrame frame = new MainFrame("MainFrame", "Aparna");
       
    });
+   
   }
+   */
 }

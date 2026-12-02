@@ -14,15 +14,17 @@ public class HistoryController {
 
   private final HistoryView view;
   private TransactionStore store;
+  private final String userName;
 
   private static final String[] MONTH_NAMES = {
       "", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
       "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
   };
 
-  public HistoryController(HistoryView view, TransactionStore store) {
+  public HistoryController(HistoryView view, TransactionStore store, String userName) {
     this.view = view;
     this.store = (store != null) ? store : new TransactionStore();
+    this.userName = userName;
 
     //Sample data; DELETE LATER
     store.addTxn(new Transaction(101, "EXPENSE", 450.00, 1, 2026, "Lunch with client", "Food"));

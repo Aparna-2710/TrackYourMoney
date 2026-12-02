@@ -3,16 +3,33 @@ package view;
 import javax.swing.SwingUtilities;
 
 import controller.AddTransactionController;
+import controller.DashboardController;
 import controller.HistoryController;
+import controller.MainFrameController;
 import controller.RegisterPageController;
+import model.Transaction;
 //import controller.ModifyTransactionController;
 import model.TransactionStore;
 
 public class TestView {
     public static void main(String[] args) {  
-      /*SwingUtilities.invokeLater(() -> {
-        new Dashboard("Dashboard", "Aparna");
-      });*/
+      SwingUtilities.invokeLater(() -> {
+        DashboardView dashboard = new DashboardView("TRACK YOUR MONEY: Dashboard", "Aparna");
+        TransactionStore store = new TransactionStore();
+        //Sample data; DELETE LATER
+    store.addTxn(new Transaction(101, "EXPENSE", 450.00, 1, 2026, "Lunch with client", "Food"));
+store.addTxn(new Transaction(102, "EXPENSE", 12000.00, 1, 2026, "January apartment rent", "Rent"));
+store.addTxn(new Transaction(103, "INCOME", 55000.00, 1, 2026, "Monthly salary credit", "Salary"));
+store.addTxn(new Transaction(104, "EXPENSE", 180.50, 2, 2026, "Metro and bus pass", "Transport"));
+store.addTxn(new Transaction(105, "EXPENSE", 850.00, 2, 2026, "Pharmacy medicines", "Health"));
+store.addTxn(new Transaction(106, "INCOME", 8500.00, 3, 2026, "Weekend freelance UI task", "Part-time"));
+store.addTxn(new Transaction(107, "EXPENSE", 2000.00, 3, 2026, "Lent to Rahul", "Lent"));
+store.addTxn(new Transaction(108, "INCOME", 5000.00, 1, 2027, "Borrowed from friend", "Borrowed"));
+store.addTxn(new Transaction(109, "EXPENSE", 640.00, 1, 2027, "Stationery and supplies", "Others"));
+        new DashboardController(dashboard, store, "Aparna");
+        new MainFrameController(store, dashboard, "Aparna");
+
+      });
 
       /*SwingUtilities.invokeLater(() -> {
         TransactionStore store = new TransactionStore();
@@ -36,10 +53,11 @@ public class TestView {
         new LoginPageView("Login");
       });*/
 
-      SwingUtilities.invokeLater(() -> {
+      /*SwingUtilities.invokeLater(() -> {
         RegisterPageView rpView = new RegisterPageView("Register");
         new RegisterPageController(rpView, null);
-      });
+      }
+        );*/
 
 
   }

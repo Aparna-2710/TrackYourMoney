@@ -10,10 +10,12 @@ public class ModifyTransactionController {
 
   private final TransactionFormView view;
   private final TransactionStore store;
+  private final String userName;
 
-  public ModifyTransactionController(TransactionFormView view, TransactionStore store) {
+  public ModifyTransactionController(TransactionFormView view, TransactionStore store, String userName) {
     this.view = view;
     this.store = (store != null) ? store : new TransactionStore();
+    this.userName = userName;
 
     initListeners();
   }

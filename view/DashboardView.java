@@ -3,7 +3,7 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-public class Dashboard extends MainFrame {
+public class DashboardView extends MainFrame {
 
   private JPanel dashboardPanel;
   private JPanel balancePanel;
@@ -11,9 +11,6 @@ public class Dashboard extends MainFrame {
   private JPanel incomePanel;
 
   private JLabel balanceLabel;
-  private JLabel forLabel;
-  private JComboBox<String> monthComboBox;
-  private JComboBox<String> yearComboBox;
 
   private JLabel expenseTotalLabel;
   private JLabel foodLabel;
@@ -35,7 +32,7 @@ public class Dashboard extends MainFrame {
   private static final Color PANEL_BORDER = new Color(140, 140, 140);
   private static final Color CARD_BORDER = new Color(190, 205, 198);
 
-  public Dashboard(String title, String nameUser) {
+  public DashboardView(String title, String nameUser) {
     super(title, nameUser);
 
     dashboardPanel = new JPanel();
@@ -50,36 +47,13 @@ public class Dashboard extends MainFrame {
     balancePanel.setBackground(BG_CREAM);
 
     balanceLabel = new JLabel("Balance : Rs 000000.00", SwingConstants.CENTER);
-    balanceLabel.setFont(new Font("Arial", Font.PLAIN, 30));
-    balanceLabel.setBounds(0, 15, 785, 45);
+    balanceLabel.setFont(new Font("Arial", Font.PLAIN, 40));
+    balanceLabel.setBounds(0, 40, 785, 45);
     balancePanel.add(balanceLabel);
-
-    forLabel = new JLabel("for :");
-    forLabel.setFont(new Font("Arial", Font.PLAIN, 18));
-    forLabel.setBounds(255, 75, 45, 32);
-    balancePanel.add(forLabel);
-
-    String[] months = {
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    };
-    monthComboBox = new JComboBox<>(months);
-    monthComboBox.setFont(new Font("Arial", Font.PLAIN, 14));
-    monthComboBox.setBackground(Color.WHITE);
-    monthComboBox.setBounds(310, 75, 105, 32);
-    balancePanel.add(monthComboBox);
-
-    String[] years = {"2024", "2025", "2026", "2027", "2028"};
-    yearComboBox = new JComboBox<>(years);
-    yearComboBox.setSelectedItem("2026");
-    yearComboBox.setFont(new Font("Arial", Font.PLAIN, 14));
-    yearComboBox.setBackground(Color.WHITE);
-    yearComboBox.setBounds(430, 75, 105, 32);
-    balancePanel.add(yearComboBox);
 
     // Expense Panel
     expensePanel = new JPanel();
-    expensePanel.setBounds(20, 135, 365, 345);
+    expensePanel.setBounds(20, 130, 365, 345);
     expensePanel.setLayout(null);
     expensePanel.setBackground(PANEL_PINK);
     expensePanel.setBorder(BorderFactory.createLineBorder(PANEL_BORDER, 1));
@@ -105,7 +79,7 @@ public class Dashboard extends MainFrame {
 
     // Income Panel (same dimensions as Expense Panel)
     incomePanel = new JPanel();
-    incomePanel.setBounds(400, 135, 365, 345);
+    incomePanel.setBounds(400, 130, 365, 345);
     incomePanel.setLayout(null);
     incomePanel.setBackground(PANEL_PINK);
     incomePanel.setBorder(BorderFactory.createLineBorder(PANEL_BORDER, 1));
@@ -147,5 +121,115 @@ public class Dashboard extends MainFrame {
     return label;
   }
 
-  
+  public JLabel getBalanceLabel() {
+    return balanceLabel;
+  }
+
+  public JLabel getExpenseTotalLabel() {
+    return expenseTotalLabel;
+  }
+
+  public JLabel getFoodLabel() {
+    return foodLabel;
+  }
+
+  public JLabel getRentLabel() {
+    return rentLabel;
+  }
+
+  public JLabel getHealthLabel() {
+    return healthLabel;
+  }
+
+  public JLabel getTransportLabel() {
+    return transportLabel;
+  }
+
+  public JLabel getLentLabel() {
+    return lentLabel;
+  }
+
+  public JLabel getExpenseOthersLabel() {
+    return expenseOthersLabel;
+  }
+
+  public JLabel getIncomeTotalLabel() {
+    return incomeTotalLabel;
+  }
+
+  public JLabel getSalaryLabel() {
+    return salaryLabel;
+  }
+
+  public JLabel getPartTimeLabel() {
+    return partTimeLabel;
+  }
+
+  public JLabel getBorrowedLabel() {
+    return borrowedLabel;
+  }
+
+  public JLabel getIncomeOthersLabel() {
+    return incomeOthersLabel;
+  }
+
+  public void setBalanceAmount(double amount) {
+    balanceLabel.setText("Balance : " + formatAmount(amount));
+  }
+
+  public void setExpenseTotalAmount(double amount) {
+    expenseTotalLabel.setText("Expense: " + formatAmount(amount));
+  }
+
+  public void setFoodAmount(double amount) {
+    setCategoryAmount(foodLabel, "Food", amount);
+  }
+
+  public void setRentAmount(double amount) {
+    setCategoryAmount(rentLabel, "Rent", amount);
+  }
+
+  public void setHealthAmount(double amount) {
+    setCategoryAmount(healthLabel, "Health", amount);
+  }
+
+  public void setTransportAmount(double amount) {
+    setCategoryAmount(transportLabel, "Transport", amount);
+  }
+
+  public void setLentAmount(double amount) {
+    setCategoryAmount(lentLabel, "Lent", amount);
+  }
+
+  public void setExpenseOthersAmount(double amount) {
+    setCategoryAmount(expenseOthersLabel, "Others", amount);
+  }
+
+  public void setIncomeTotalAmount(double amount) {
+    incomeTotalLabel.setText("Income: " + formatAmount(amount));
+  }
+
+  public void setSalaryAmount(double amount) {
+    setCategoryAmount(salaryLabel, "Salary", amount);
+  }
+
+  public void setPartTimeAmount(double amount) {
+    setCategoryAmount(partTimeLabel, "Part-time", amount);
+  }
+
+  public void setBorrowedAmount(double amount) {
+    setCategoryAmount(borrowedLabel, "Borrowed", amount);
+  }
+
+  public void setIncomeOthersAmount(double amount) {
+    setCategoryAmount(incomeOthersLabel, "Others", amount);
+  }
+
+  private void setCategoryAmount(JLabel label, String category, double amount) {
+    label.setText("<html><b>" + category + ":</b> " + formatAmount(amount) + "</html>");
+  }
+
+  private String formatAmount(double amount) {
+    return String.format("Rs %.2f", amount);
+  }
 }

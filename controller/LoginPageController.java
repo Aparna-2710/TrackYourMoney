@@ -3,6 +3,8 @@ package controller;
 import view.LoginPageView;
 import model.UserStore;
 import java.awt.event.*;
+import view.RegisterPageView;
+
 
 import javax.swing.JOptionPane;
 

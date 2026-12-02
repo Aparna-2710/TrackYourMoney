@@ -42,7 +42,7 @@ public class TransactionFormView extends MainFrame {
       "Salary", "Part-time", "Borrowed", "Others"
   };
 
-  public TransactionFormView(String pageTitle, String confirmButtonText, String nameUser) {
+  public TransactionFormView(String pageTitle,  String nameUser, String confirmButtonText) {
     super(pageTitle, nameUser);
 
     formContainerPanel = new JPanel();

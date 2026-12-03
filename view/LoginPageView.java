@@ -3,7 +3,7 @@ package view;
 import java.awt.Font;
 import javax.swing.*;
 
-public class LoginPageView extends AuthFrame {
+public class LoginPageView extends AuthPanel {
   JLabel appLabel;
   JLabel usernameLabel;
   JLabel passwordLabel;
@@ -66,6 +66,5 @@ public class LoginPageView extends AuthFrame {
     mainPanel.add(registerButton);
 
     setVisible(true);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
   }
 }

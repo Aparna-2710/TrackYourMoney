@@ -3,7 +3,7 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-public class ThankyouPageView extends AuthFrame {
+public class ThankyouPageView extends AuthPanel{
     public ThankyouPageView(String title) {
         super("Track Your Money - Thank You");
         JLabel thankYouLabel = new JLabel("Thank You", SwingConstants.CENTER);

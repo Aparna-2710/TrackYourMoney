@@ -1,82 +1,97 @@
 package controller;
 
-import view.MainFrame;
-import view.TransactionFormView;
+import model.TransactionRepository;
 import model.TransactionStore;
-import model.UserDetails;
-import model.UserStore;
-
+import view.AuthFrame;
 import view.DashboardView;
 import view.HistoryView;
-
-import controller.HistoryController;
-import java.awt.event.*;
-import view.AuthFrame;
+import view.MainFrame;
 import view.ThankyouPageView;
+import view.TransactionFormView;
 
-    
+import javax.swing.*;
+import java.awt.event.ActionListener;
+
 public class MainFrameController {
-    private TransactionStore txnStore;
-    private MainFrame currentFrame;
-    private String userName;
 
-    public MainFrameController(TransactionStore txnStore,MainFrame currentFrame, String userName ){
-        this.txnStore = (txnStore==null)? new TransactionStore():txnStore;
-        this.currentFrame = currentFrame;
-        this.userName = userName;
+  private final TransactionRepository txnStore;
+  private final MainFrame mainFrame;
+  private final String userName;
 
-        addMainNavigationToLeftPanel();
-    }
+  private final DashboardView dashboardView;
+  private final HistoryView historyView;
+  private final TransactionFormView addTransactionView;
+  private final TransactionFormView modifyTransactionView;
 
-    private void addMainNavigationToLeftPanel(){
-        ActionListener navListener = e -> {
-            if(e.getSource()==currentFrame.dashboardButton){
-                if(!(currentFrame instanceof DashboardView)){
-                    DashboardView dView = new DashboardView("TRACK YOUR MONEY: Dashboard", userName);
-                    new DashboardController(dView, txnStore, userName);
-                    currentFrame = dView;
-                    new MainFrameController(txnStore, currentFrame, userName);
-                }
-            }
-            else if(e.getSource()==currentFrame.historyButton){
-                if(!(currentFrame instanceof HistoryView)){
-                    HistoryView hView = new HistoryView("TRACK YOUR MONEY: History", userName);
-                    new HistoryController(hView, txnStore, userName);
-                    currentFrame = hView;
-                    new MainFrameController(txnStore, currentFrame, userName);
-                }
-            }
-            else if(e.getSource()==currentFrame.addTransactionButton){
-                if(!((currentFrame instanceof TransactionFormView) && currentFrame.getTitle().equals("TRACK YOUR MONEY: Add Transaction"))){   //TODO:CHECK  
-                    
-                    TransactionFormView tView = new TransactionFormView("TRACK YOUR MONEY: Add Transaction", userName, "Add Transaction");
-                    new AddTransactionController(tView, txnStore, userName);
-                    currentFrame = tView;
-                    new MainFrameController(txnStore, currentFrame, userName);
-                }
-            }
-            else if(e.getSource()==currentFrame.modifyButton){
-                if(!((currentFrame instanceof TransactionFormView) && currentFrame.getTitle().equals("TRACK YOUR MONEY: Modify Transaction"))){    //TODO: CHECK 
-                    
-                    TransactionFormView tView = new TransactionFormView("TRACK YOUR MONEY: Modify Transaction", userName, "Modify Transaction");
-                    new ModifyTransactionController(tView, txnStore, userName);
-                    currentFrame = tView;
-                    new MainFrameController(txnStore, currentFrame, userName);
-                }
-            }
-            else if(e.getSource()==currentFrame.logoutButton){
-               
-                ThankyouPageView tView = new ThankyouPageView("TRACK YOUR MONEY: Thank You");
-            }
-        };
+  private final DashboardController dashboardController;
+  private final HistoryController historyController;
+  private final AddTransactionController addController;
+  private final ModifyTransactionController modifyController;
 
-        currentFrame.dashboardButton.addActionListener(navListener);
-        currentFrame.historyButton.addActionListener(navListener);  
-        currentFrame.addTransactionButton.addActionListener(navListener);
-        currentFrame.modifyButton.addActionListener(navListener);
-        currentFrame.logoutButton.addActionListener(navListener);
-    }
+  public MainFrameController(TransactionRepository txnStore, MainFrame mainFrame, String userName) {
+    this.txnStore = (txnStore == null) ? new TransactionStore() : txnStore;
+    this.mainFrame = mainFrame;
+    this.userName = userName;
 
+    // Create each page panel once
+    dashboardView = new DashboardView("TRACK YOUR MONEY: Dashboard", userName);
+    historyView = new HistoryView("TRACK YOUR MONEY: History", userName);
+    addTransactionView = new TransactionFormView("Add Transaction", userName, "Add Transaction");
+    modifyTransactionView = new TransactionFormView("Modify Transaction", userName, "Modify Transaction");
 
-    
+    // Wire each page's controller once
+    dashboardController = new DashboardController(dashboardView, this.txnStore, userName);
+    historyController = new HistoryController(historyView, this.txnStore, userName);
+    addController = new AddTransactionController(addTransactionView, this.txnStore, userName);
+    modifyController = new ModifyTransactionController(modifyTransactionView, this.txnStore, userName);
+
+    // Register all panels into MainFrame's CardLayout
+    mainFrame.contentPanel.add(dashboardView, "DASHBOARD");
+    mainFrame.contentPanel.add(historyView, "HISTORY");
+    mainFrame.contentPanel.add(addTransactionView, "ADD");
+    mainFrame.contentPanel.add(modifyTransactionView, "MODIFY");
+
+    // Show Dashboard initially
+    mainFrame.setTitle("TRACK YOUR MONEY: Dashboard");
+    mainFrame.cardLayout.show(mainFrame.contentPanel, "DASHBOARD");
+
+    addMainNavigationToLeftPanel();
+  }
+
+  private void addMainNavigationToLeftPanel() {
+    ActionListener navListener = e -> {
+      Object src = e.getSource();
+
+      if (src == mainFrame.dashboardButton) {
+        mainFrame.setTitle("TRACK YOUR MONEY: Dashboard");
+        dashboardController.reloadDashboard();
+        mainFrame.cardLayout.show(mainFrame.contentPanel, "DASHBOARD");
+
+      } else if (src == mainFrame.historyButton) {
+            mainFrame.setTitle("TRACK YOUR MONEY: History");
+            historyController.loadTransactions();
+            mainFrame.cardLayout.show(mainFrame.contentPanel, "HISTORY");
+
+      } else if (src == mainFrame.addTransactionButton) {
+            mainFrame.setTitle("TRACK YOUR MONEY: Add Transaction");
+            mainFrame.cardLayout.show(mainFrame.contentPanel, "ADD");
+
+      } else if (src == mainFrame.modifyButton) {
+            mainFrame.setTitle("TRACK YOUR MONEY: Modify Transaction");
+            mainFrame.cardLayout.show(mainFrame.contentPanel, "MODIFY");
+
+      } else if (src == mainFrame.logoutButton) {
+            mainFrame.dispose();
+            AuthFrame authFrame = new AuthFrame("TRACK YOUR MONEY: Thank You");
+            new AuthFrameController(authFrame, null); 
+            authFrame.cardLayout.show(authFrame.container, "THANKYOU");
+      }
+    };
+
+    mainFrame.dashboardButton.addActionListener(navListener);
+    mainFrame.historyButton.addActionListener(navListener);
+    mainFrame.addTransactionButton.addActionListener(navListener);
+    mainFrame.modifyButton.addActionListener(navListener);
+    mainFrame.logoutButton.addActionListener(navListener);
+  }
 }

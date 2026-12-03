@@ -22,23 +22,14 @@ public class UserStore {
         userStore.put(username, user);
         //SEE IF THIS IMLEMENTATION IS ENOUGH
     }
-    public boolean validateUser(String name, String password){
-        for (String  username : userStore.keySet()) {
-            if(username == name){
-                if(this.getUser(username).getPassword()==password){
-                    return true;
-                }
-                else{
-                    return false;
-                }
-            }
-            else{
-                continue;
-            }       
-        }
-        return false;
+
+    public boolean validateUser(String name, String password) {
+    UserDetails user = userStore.get(name);
+    return user != null && user.getPassword().equals(password);
+    // This method checks if the provided username exists in the userStore and if the corresponding password matches the stored password for that user.
     }
+}
     
 
     
-}
+

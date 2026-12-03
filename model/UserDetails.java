@@ -5,9 +5,10 @@ public class UserDetails {
     private String dob;
     private long phone;
     private String password;
-    public TransactionStore txnStore;   //Added later
+    private final TransactionRepository txnStore;
 
-    public UserDetails(String userName,String dob,long phone,String password, TransactionStore txnStore){
+    public UserDetails(String userName, String dob, long phone, String password,
+                       TransactionRepository txnStore) {
         this.userName = userName;
         this.dob = dob;
         this.phone = phone;
@@ -19,7 +20,7 @@ public class UserDetails {
     public String getDob() {return dob;}
     public long getPhone() {return phone;}
     public String getPassword() {return password;}
-    public TransactionStore getTxnStore() {return txnStore;}
+    public TransactionRepository getTxnStore() { return txnStore; }
 
     public void setName(String name) throws Exception {
         if (name==null || name.isBlank()){

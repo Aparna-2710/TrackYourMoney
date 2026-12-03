@@ -3,9 +3,8 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-public class DashboardView extends MainFrame {
+public class DashboardView extends JPanel {
 
-  private JPanel dashboardPanel;
   private JPanel balancePanel;
   private JPanel expensePanel;
   private JPanel incomePanel;
@@ -26,25 +25,18 @@ public class DashboardView extends MainFrame {
   private JLabel borrowedLabel;
   private JLabel incomeOthersLabel;
 
-  private static final Color BG_CREAM = new Color(255, 253, 249);
-  private static final Color PANEL_PINK = new Color(254, 232, 237);   // #FEE8ED
-  private static final Color CARD_MINT = new Color(230, 239, 234);    // #E6EFEA
-  private static final Color PANEL_BORDER = new Color(140, 140, 140);
-  private static final Color CARD_BORDER = new Color(190, 205, 198);
-
   public DashboardView(String title, String nameUser) {
-    super(title, nameUser);
+    //what about title and username 
 
-    dashboardPanel = new JPanel();
-    dashboardPanel.setBounds(200, 60, 785, 500);
-    dashboardPanel.setLayout(null);
-    dashboardPanel.setBackground(BG_CREAM);
+    this.setLayout(null);
+    this.setBackground(ThemeColors.CREAM_BACKGROUND);
+    this.setPreferredSize(new Dimension(785, 500));
 
     // Balance Panel
     balancePanel = new JPanel();
     balancePanel.setBounds(0, 0, 785, 130);
     balancePanel.setLayout(null);
-    balancePanel.setBackground(BG_CREAM);
+    balancePanel.setBackground(ThemeColors.CREAM_BACKGROUND);
 
     balanceLabel = new JLabel("Balance : Rs 000000.00", SwingConstants.CENTER);
     balanceLabel.setFont(new Font("Arial", Font.PLAIN, 40));
@@ -55,8 +47,8 @@ public class DashboardView extends MainFrame {
     expensePanel = new JPanel();
     expensePanel.setBounds(20, 130, 365, 345);
     expensePanel.setLayout(null);
-    expensePanel.setBackground(PANEL_PINK);
-    expensePanel.setBorder(BorderFactory.createLineBorder(PANEL_BORDER, 1));
+    expensePanel.setBackground(ThemeColors.LIGHT_PINK);
+    expensePanel.setBorder(BorderFactory.createLineBorder(ThemeColors.GRAY, 1));
 
     expenseTotalLabel = new JLabel("Expense: Rs 000000.00", SwingConstants.CENTER);
     expenseTotalLabel.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -81,8 +73,8 @@ public class DashboardView extends MainFrame {
     incomePanel = new JPanel();
     incomePanel.setBounds(400, 130, 365, 345);
     incomePanel.setLayout(null);
-    incomePanel.setBackground(PANEL_PINK);
-    incomePanel.setBorder(BorderFactory.createLineBorder(PANEL_BORDER, 1));
+    incomePanel.setBackground(ThemeColors.LIGHT_PINK);
+    incomePanel.setBorder(BorderFactory.createLineBorder(ThemeColors.GRAY, 1));
 
     incomeTotalLabel = new JLabel("Income: Rs 000000.00", SwingConstants.CENTER);
     incomeTotalLabel.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -99,11 +91,11 @@ public class DashboardView extends MainFrame {
     incomePanel.add(borrowedLabel);
     incomePanel.add(incomeOthersLabel);
 
-    dashboardPanel.add(balancePanel);
-    dashboardPanel.add(expensePanel);
-    dashboardPanel.add(incomePanel);
+    this.add(balancePanel);
+    this.add(expensePanel);
+    this.add(incomePanel);
 
-    this.add(dashboardPanel);
+  
     revalidate();
     repaint();
   }
@@ -115,8 +107,8 @@ public class DashboardView extends MainFrame {
     );
     label.setFont(new Font("Arial", Font.PLAIN, 13));
     label.setOpaque(true);
-    label.setBackground(CARD_MINT);
-    label.setBorder(BorderFactory.createLineBorder(CARD_BORDER, 1));
+    label.setBackground(ThemeColors.LIGHT_GREEN);
+    label.setBorder(BorderFactory.createLineBorder(ThemeColors.LIGHT_GREEN2, 1));
     label.setBounds(x, y, 160, 52);
     return label;
   }

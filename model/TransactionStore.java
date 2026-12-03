@@ -6,39 +6,39 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class TransactionStore {
+public class TransactionStore implements TransactionRepository {
     private Map<Integer, Transaction> txnMap;
 
     public TransactionStore() {
-        // TODO: initialize txnMap (e.g., new LinkedHashMap<>())
         txnMap = new LinkedHashMap<>();
-
     }
 
+    @Override
     public void addTxn(Transaction txn) {
         txnMap.put(txn.getId(), txn);
     }
 
+    @Override
     public void removeTxn(int txn_id){
-
+        txnMap.remove(txn_id);
     }
+    @Override
     public Transaction getTxn(int txn_id){
         return txnMap.get(txn_id);     
     }
-    //public Transaction updateTxn(int txn_id){ IMPLEMENT }
     
+    @Override
     public Set<Integer> getTxn_id_array(){
         return txnMap.keySet();
     }
+    @Override
     public  Set<Map.Entry<Integer,Transaction>> get_txn_array(){
         return txnMap.entrySet();
     }
+    @Override
     public Boolean search_txn(int txn_id){
         return txnMap.containsKey(txn_id);
     }
-    //traverse function needed? for Jtable?
-
-   
 
     //Filter method
     List<Transaction> getTxnsByMonth(String month){

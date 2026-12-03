@@ -1,15 +1,16 @@
 package controller;
 
+import model.TransactionRepository;
 import model.TransactionStore;
 import view.DashboardView;
 import model.TxnModel;
 
 public class DashboardController {
     DashboardView dView;
-    TransactionStore txnStore;
+    TransactionRepository txnStore;
     String userName;
 
-    public DashboardController(DashboardView view, TransactionStore txnStore, String userName){
+    public DashboardController(DashboardView view, TransactionRepository txnStore, String userName){
         this.dView = view;
         this.txnStore = (txnStore==null)? new TransactionStore():txnStore;
         this.userName = userName;
@@ -42,7 +43,7 @@ public class DashboardController {
         dView.setIncomeTotalAmount(incomeTotal);
     }
     void displayExpenseByCategory(String category){
-        double amount = TxnModel.totalAmountByTxnCat(txnStore, category);
+        double amount = TxnModel.totalAmountByTxnCat(txnStore, "EXPENSE",category);
         switch(category){
             case "Food":
                 dView.setFoodAmount(amount);
@@ -66,7 +67,7 @@ public class DashboardController {
     }
 
     void displayIncomeByCategory(String category){
-        double amount = TxnModel.totalAmountByTxnCat(txnStore, category);
+        double amount = TxnModel.totalAmountByTxnCat(txnStore, "INCOME", category);
         switch(category){
             case "Salary":
                 dView.setSalaryAmount(amount);
@@ -81,6 +82,22 @@ public class DashboardController {
                 dView.setIncomeOthersAmount(amount);
                 break;
         }
+    }
+
+    public void reloadDashboard(){
+        displayBalance();
+        displayExpenseTotal();
+        displayIncomeTotal();
+        displayExpenseByCategory("Food");   
+        displayExpenseByCategory("Rent");
+        displayExpenseByCategory("Health");
+        displayExpenseByCategory("Transport");
+        displayExpenseByCategory("Lent");
+        displayExpenseByCategory("Others");
+        displayIncomeByCategory("Salary");
+        displayIncomeByCategory("Part-time");
+        displayIncomeByCategory("Borrowed");
+        displayIncomeByCategory("Others");
     }
 
     

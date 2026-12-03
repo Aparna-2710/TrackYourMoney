@@ -1,5 +1,10 @@
 package view;
 
+/*This is a test view class. It is used for testing purposes */
+public class TestView{
+
+}
+/* 
 import javax.swing.SwingUtilities;
 
 import controller.AddTransactionController;
@@ -10,12 +15,15 @@ import controller.RegisterPageController;
 import model.Transaction;
 //import controller.ModifyTransactionController;
 import model.TransactionStore;
-
+*/
+/* 
 public class TestView {
     public static void main(String[] args) {  
+      
       SwingUtilities.invokeLater(() -> {
-        DashboardView dashboard = new DashboardView("TRACK YOUR MONEY: Dashboard", "Aparna");
+        
         TransactionStore store = new TransactionStore();
+        MainFrame mainFrame = new MainFrame("TRACK YOUR MONEY", "Aparna");
         //Sample data; DELETE LATER
     store.addTxn(new Transaction(101, "EXPENSE", 450.00, 1, 2026, "Lunch with client", "Food"));
 store.addTxn(new Transaction(102, "EXPENSE", 12000.00, 1, 2026, "January apartment rent", "Rent"));
@@ -26,41 +34,46 @@ store.addTxn(new Transaction(106, "INCOME", 8500.00, 3, 2026, "Weekend freelance
 store.addTxn(new Transaction(107, "EXPENSE", 2000.00, 3, 2026, "Lent to Rahul", "Lent"));
 store.addTxn(new Transaction(108, "INCOME", 5000.00, 1, 2027, "Borrowed from friend", "Borrowed"));
 store.addTxn(new Transaction(109, "EXPENSE", 640.00, 1, 2027, "Stationery and supplies", "Others"));
-        new DashboardController(dashboard, store, "Aparna");
-        new MainFrameController(store, dashboard, "Aparna");
+        
+        new MainFrameController(store, mainFrame, "Aparna");
 
       });
 
-      /*SwingUtilities.invokeLater(() -> {
+      SwingUtilities.invokeLater(() -> {
         TransactionStore store = new TransactionStore();
         HistoryView historyView = new HistoryView("Transaction History", "Niharika");
         new HistoryController(historyView, store);
-      }); */
+      }); 
 
-      /*SwingUtilities.invokeLater(() -> {
+      SwingUtilities.invokeLater(() -> {
       TransactionStore store = new TransactionStore();
       TransactionFormView addView = new TransactionFormView("Add Transaction", "Add Transaction", "Aparna");
       new AddTransactionController(addView, store);
-      });  */
+      });  
 
-      /*SwingUtilities.invokeLater(() -> {
+      SwingUtilities.invokeLater(() -> {
       TransactionStore store = new TransactionStore();
       TransactionFormView modifyView = new TransactionFormView("Modify Transaction", "Modify Transaction", "Aparna");
       new ModifyTransactionController(modifyView, store);
-      });*/
+      });
 
-      /*SwingUtilities.invokeLater(() -> {
+      SwingUtilities.invokeLater(() -> {
         new LoginPageView("Login");
-      });*/
+      });
 
-      /*SwingUtilities.invokeLater(() -> {
+      SwingUtilities.invokeLater(() -> {
         RegisterPageView rpView = new RegisterPageView("Register");
         new RegisterPageController(rpView, null);
       }
-        );*/
-
-
-  }
-    
-    
+        );
+        
+       
+  }    
 }
+*/
+
+        
+
+  
+ 
+

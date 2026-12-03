@@ -3,7 +3,7 @@ package view;
 import java.awt.Font;
 import javax.swing.*;
 
-public class RegisterPageView extends AuthFrame {
+public class RegisterPageView extends AuthPanel {
     JLabel registerLabel;
     JLabel usernameLabel;
     JLabel dobLabel;

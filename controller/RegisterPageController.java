@@ -1,5 +1,6 @@
 package controller;
 
+import view.AuthFrame;
 import view.RegisterPageView;
 
 import java.awt.event.ActionListener;
@@ -11,22 +12,24 @@ import model.UserStore;
 public class RegisterPageController {
     RegisterPageView rpView;
     UserStore userStore;
+    AuthFrame authFrame;
     String username;
     String dob;
     long phone;
     String password;
 
 
-    public RegisterPageController(RegisterPageView view, UserStore userStore){
+    public RegisterPageController(RegisterPageView view, UserStore userStore, AuthFrame authFrame) {
         this.rpView = view;
         this.userStore = (userStore==null)? new UserStore() : userStore;
+        this.authFrame = authFrame;
         addRegisterPageListeners();
     }
 
     private void addRegisterPageListeners(){
         ActionListener buttonAction = e ->{
             if(e.getSource()==rpView.loginButton){
-                //TODO: Go back to Login page
+                authFrame.cardLayout.show(authFrame.container, "LOGIN");
             }
             else if(e.getSource()==rpView.registerButton){
                 try{
@@ -38,7 +41,7 @@ public class RegisterPageController {
                     if(userStore.searchUser(username)){
                         JOptionPane.showMessageDialog(rpView, "Username already exists. Please choose a different username.","Error", JOptionPane.ERROR_MESSAGE);
                     }
-                    if(username.isBlank()){
+                    else if(username.isBlank()){
                         JOptionPane.showMessageDialog(rpView, "Please enter a username.","Error", JOptionPane.ERROR_MESSAGE);
                     }
                     else if(password.isBlank()){

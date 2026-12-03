@@ -1,6 +1,7 @@
 package controller;
 
 import model.Transaction;
+import model.TransactionRepository;
 import model.TransactionStore;
 import view.TransactionFormView;
 
@@ -9,10 +10,10 @@ import javax.swing.*;
 public class ModifyTransactionController {
 
   private final TransactionFormView view;
-  private final TransactionStore store;
+  private final TransactionRepository store;
   private final String userName;
 
-  public ModifyTransactionController(TransactionFormView view, TransactionStore store, String userName) {
+  public ModifyTransactionController(TransactionFormView view, TransactionRepository store, String userName) {
     this.view = view;
     this.store = (store != null) ? store : new TransactionStore();
     this.userName = userName;

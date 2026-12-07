@@ -30,16 +30,16 @@ public class MainFrame extends JFrame {
     leftPanel = new JPanel();
     leftPanel.setBounds(0, 60, 200, 530);
     leftPanel.setLayout(null);
-    leftPanel.setBackground(ThemeColors.ACCENT1);
+    leftPanel.setBackground(ThemeColors.GREEN);
     
     topPanel = new JPanel();
     topPanel.setBounds(0, 0, 1000, 60);
     topPanel.setLayout(null);
-    topPanel.setBackground(ThemeColors.ACCENT2);
+    topPanel.setBackground(ThemeColors.PINK);
     
     dashboardButton = new JButton();
     dashboardButton.setText("Dashboard");
-    dashboardButton.setBackground(ThemeColors.ACCENT1);
+    dashboardButton.setBackground(ThemeColors.GREEN);
     dashboardButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     dashboardButton.setFont(new Font("Arial", Font.PLAIN, 20));
     dashboardButton.setFocusPainted(false);
@@ -48,7 +48,7 @@ public class MainFrame extends JFrame {
 
     historyButton = new JButton();
     historyButton.setText("History");
-    historyButton.setBackground(ThemeColors.ACCENT1);
+    historyButton.setBackground(ThemeColors.GREEN);
     historyButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     historyButton.setFont(new Font("Arial", Font.PLAIN, 20));
     historyButton.setFocusPainted(false);
@@ -57,7 +57,7 @@ public class MainFrame extends JFrame {
 
     addTransactionButton = new JButton();
     addTransactionButton.setText("Add Transaction");
-    addTransactionButton.setBackground(ThemeColors.ACCENT1);
+    addTransactionButton.setBackground(ThemeColors.GREEN);
     addTransactionButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     addTransactionButton.setFont(new Font("Arial", Font.PLAIN, 20));
     addTransactionButton.setFocusPainted(false);  
@@ -66,7 +66,7 @@ public class MainFrame extends JFrame {
 
     modifyButton = new JButton();
     modifyButton.setText("Modify");
-    modifyButton.setBackground(ThemeColors.ACCENT1);
+    modifyButton.setBackground(ThemeColors.GREEN);
     modifyButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     modifyButton.setFont(new Font("Arial", Font.PLAIN, 20));
     modifyButton.setFocusPainted(false);
@@ -75,7 +75,7 @@ public class MainFrame extends JFrame {
 
     logoutButton = new JButton();
     logoutButton.setText("Logout");
-    logoutButton.setBackground(ThemeColors.ACCENT1);
+    logoutButton.setBackground(ThemeColors.GREEN);
     logoutButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     logoutButton.setFont(new Font("Arial", Font.PLAIN, 20));
     logoutButton.setFocusPainted(false);
@@ -94,7 +94,7 @@ public class MainFrame extends JFrame {
     userName = new JLabel();
     userName.setBounds(870, 16, 200, 28);
     userName.setText(nameUser);
-    userName.setBackground(ThemeColors.ACCENT2);
+    userName.setBackground(ThemeColors.PINK);
     userName.setForeground(ThemeColors.TEXT_ON_ACCENT);
     userName.setFont(new Font("Arial", Font.PLAIN, 17));
     topPanel.add(userName);

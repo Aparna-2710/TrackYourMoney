@@ -50,7 +50,7 @@ public class LoginPageView extends AuthPanel {
     // Login Button
     loginButton = new JButton("Login");
     loginButton.setFont(new Font("Arial", Font.BOLD, 24));
-    loginButton.setBackground(ThemeColors.ACCENT2);
+    loginButton.setBackground(ThemeColors.PINK);
     loginButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     loginButton.setFocusPainted(false);
     loginButton.setBounds(50, 330, 300, 48);
@@ -59,7 +59,7 @@ public class LoginPageView extends AuthPanel {
     // Register Button
     registerButton = new JButton("New User? Register");
     registerButton.setFont(new Font("Arial", Font.BOLD, 24));
-    registerButton.setBackground(ThemeColors.ACCENT2);
+    registerButton.setBackground(ThemeColors.PINK);
     registerButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     registerButton.setFocusPainted(false);
     registerButton.setBounds(50, 398, 300, 48);

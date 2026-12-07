@@ -1,7 +1,6 @@
 package view;
 
-import java.awt.Font;
-import java.awt.Component;
+
 import javax.swing.*;
 
 public class AuthPanel extends JPanel {
@@ -10,7 +9,7 @@ public class AuthPanel extends JPanel {
     public AuthPanel(String title) {
 
         mainPanel = new JPanel();
-        mainPanel.setBackground(ThemeColors.ACCENT1);
+        mainPanel.setBackground(ThemeColors.GREEN);
         mainPanel.setBounds(300, 0, 400, 600);
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         add(mainPanel);

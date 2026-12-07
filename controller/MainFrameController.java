@@ -6,10 +6,10 @@ import view.AuthFrame;
 import view.DashboardView;
 import view.HistoryView;
 import view.MainFrame;
-import view.ThankyouPageView;
+
 import view.TransactionFormView;
 
-import javax.swing.*;
+
 import java.awt.event.ActionListener;
 
 public class MainFrameController {

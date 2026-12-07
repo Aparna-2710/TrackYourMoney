@@ -138,7 +138,7 @@ public class TransactionFormView extends JPanel {
     // Confirmation Button
     confirmButton = new JButton(confirmButtonText);
     confirmButton.setFont(new Font("Arial", Font.BOLD, 15));
-    confirmButton.setBackground(ThemeColors.ACCENT1);
+    confirmButton.setBackground(ThemeColors.GREEN);
     confirmButton.setForeground(ThemeColors.TEXT_ON_ACCENT);
     confirmButton.setFocusPainted(false);
     confirmButton.setBounds(295, 422, 195, 42);
